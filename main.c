@@ -2,6 +2,9 @@
 #include "exibirMenu.h"
 
 int main() {
-    exibirMenu();
+    int menu;
+    do{
+        menu = exibirMenu();
+    } while (menu != 0);
     return 0;
 }
