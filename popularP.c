@@ -23,4 +23,5 @@ Produto popularP(int idAtual, Produto p){
         if(p.preco <= 0)
             printf("\nValor de preço invalido. Inserir valor maior que 0");
         } while (p.preco <= 0);
+        return p;
 }

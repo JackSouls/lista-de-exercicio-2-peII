@@ -24,11 +24,11 @@ int exibirMenu (){
 
     switch(opcao){
         case 1: 
-            printf("\nOpção 1 ainda não implementada");
             return 1;
+
         case 2:
-            printf("\nOpção 2 ainda não implementada");
             return 2;
+            
         case 3:
             printf("\nOpção 3 ainda não implementada");
             return 3;

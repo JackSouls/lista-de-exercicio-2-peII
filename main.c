@@ -1,11 +1,12 @@
 #include <stdio.h>
 #include "exibirMenu.h"
-#include "inserirProduto.h"
+#include "controleEstoque.h"
 #include "popularP.h"
 
 int main() {
     int menu = 0;
     int idAtual = 0;
+    float total = 0.0f;
     Produto p;
 
     do{
@@ -16,11 +17,15 @@ int main() {
                 idAtual = p.id;
                 inserirProduto(ARQUIVO,p);
                 break;
+            
+            case 2:
+                total = listarProdutos(ARQUIVO);
+                printf("\nValor Total em Estoque : %.2f", total);
+                break;
                 
             default:
                 printf("\nOpção invalida ou não implementada.");
                 break;
         }
     }while(menu != 0);
-    
 }
