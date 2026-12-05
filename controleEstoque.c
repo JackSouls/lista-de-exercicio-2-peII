@@ -49,3 +49,31 @@ float listarProdutos(const char *arquivo){
     fclose(file);
     return total;
 }
+
+int buscarProdutoPorId(const char *arquivo, int id, Produto *resultado){
+     FILE *file = fopen(arquivo, "rb");
+    if(file == NULL){
+        //caso não tenho dado errno verifica se o erro foi arquivo não existente "ENOENT", mostrando a mensagem correta de erro
+        if(errno == ENOENT){
+            printf("\nArquivo não existe.");
+            return 0.0f;
+        } else {
+            printf("\nErro ao abrir o arquivo.");
+            return 0.0f;
+        }
+    }
+    
+    Produto p;
+
+    //lê o arquivo, procurando o produto com id correspondente, atribui ele ao ponteiro *resultado e retorna 1, encerrando a função.
+    while(fread(&p, sizeof(Produto), 1, file) == 1){
+        if(p.id == id){
+            *resultado = p;
+            fclose(file);
+            return 1;
+        }
+    }
+    //caso ele saia do laço while, significa que ele não encontrou um produto com id correspondente, fecha o arquivo e retorna 0.
+    fclose(file);
+    return 0;
+}

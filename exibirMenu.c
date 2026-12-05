@@ -28,10 +28,10 @@ int exibirMenu (){
 
         case 2:
             return 2;
-            
+
         case 3:
-            printf("\nOpção 3 ainda não implementada");
             return 3;
+            
         case 4:
             printf("\nOpção 4 ainda não implementada");
             return 4;
