@@ -1,6 +1,11 @@
 #include <stdio.h>
 #include "exibirMenu.h"
 
+void limparBuffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
 int exibirMenu (){
     int opcao;
     printf("\n===== CONTROLE DE ESTOQUE =====");
@@ -15,6 +20,7 @@ int exibirMenu (){
     printf("\nEscolha uma opcao:");
 
     scanf("%d", &opcao);
+    limparBuffer();
 
     switch(opcao){
         case 1: 
