@@ -105,7 +105,7 @@ int ajustarQuantidade(const char *arquivo, int id, int delta){
 }
 
 int ajustarPreco(const char *arquivo, int id, float novoPreco){
-    Produto p;
+    int idEncontrado;
     int encontrado = 0;
 
     if(novoPreco <= 0){
@@ -118,14 +118,15 @@ int ajustarPreco(const char *arquivo, int id, float novoPreco){
        return 0;
 
     
-    while(encontrado == 0 && fread(&p, sizeof(Produto), 1, file) == 1){
-        if(p.id == id){
-            fseek(file, -(long) sizeof(Produto), SEEK_CUR);
+    while(encontrado == 0 && fread(&idEncontrado, sizeof(int), 1, file) == 1){
+        if(idEncontrado == id){
+            fseek(file, -(long) sizeof(int), SEEK_CUR);
             fseek(file, offsetof(Produto, preco), SEEK_CUR);
             fwrite(&novoPreco, sizeof(float), 1, file);
             fclose(file);
             encontrado = 1;
         }
+        fseek(file, sizeof(Produto) - sizeof(int), SEEK_CUR);
     }
 
     if(encontrado){
